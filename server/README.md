@@ -42,3 +42,7 @@ For a browser test on the same computer, enter `http://localhost:2567` as the se
 The browser page and this server are separate pieces. Do not put passwords, API keys, or other private credentials in the HTML file or this repository.
 
 The current test server does not yet include tournament accounts, private developer spectating, email alerts, persistence, or the full Gummy Games event system. Those should be added as separate features after this basic connection test is deployed and verified with two real people.
+
+## Automated check
+
+Run `npm test` from this folder to start the server on a temporary test port and verify its health endpoints and advertised configuration. GitHub Actions runs this check when server files change. This is a startup/HTTP smoke test; it does not replace a real two-browser WebSocket multiplayer test.
