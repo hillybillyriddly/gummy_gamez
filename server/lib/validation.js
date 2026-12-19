@@ -10,7 +10,7 @@ function normalizeRoomCode(value) {
 
 function sanitizePlayerName(value) {
   return String(value || "Gummy Player")
-    .replace(/[<>\\u0000-\\u001F]/g, "")
+    .replace(/[<>\u0000-\u001F]/g, "")
     .trim()
     .slice(0, 16) || "Gummy Player";
 }
