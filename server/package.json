@@ -1,0 +1,19 @@
+{
+  "name": "gummy-games-multiplayer-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@colyseus/schema": "2.0.36",
+    "@colyseus/ws-transport": "0.16.5",
+    "colyseus": "0.16.5",
+    "express": "^4.21.2"
+  }
+}
