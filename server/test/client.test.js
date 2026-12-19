@@ -15,5 +15,5 @@ test("browser test uses the Colyseus 0.16 SDK and callback API", () => {
   assert.match(html, /callbacks\(joined\.state\)\.players\.onAdd/);
   assert.doesNotMatch(html, /Callbacks\.get\(joined\)/);
   assert.match(html, /client\.create\('gummy_test'/);
-  assert.match(html, /client\.join\('gummy_test'/);
+  assert.match(html, /client\.joinOrCreate\('gummy_test'/);
 });
