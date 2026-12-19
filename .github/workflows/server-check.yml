@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "server/**"
+      - "gummy-games-multiplayer-test.html"
       - ".github/workflows/server-check.yml"
   pull_request:
     paths:
