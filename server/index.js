@@ -68,10 +68,7 @@ class GummyRoom extends Room {
   }
 
   onJoin(client, options) {
-    const name = String(options.name || "Gummy Player")
-      .replace(/[<>\u0000-\u001F]/g, "")
-      .trim()
-      .slice(0, 16) || "Gummy Player";
+    const name = sanitizePlayerName(options.name);
     const color = COLORS[this.state.players.size % COLORS.length];
     this.state.players.set(client.sessionId, new Player(name, color));
     console.log(`${name} joined room ${this.state.roomCode}.`);
