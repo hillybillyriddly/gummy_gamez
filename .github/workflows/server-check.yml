@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - "server/**"
+      - "gummy-games-multiplayer-test.html"
       - ".github/workflows/server-check.yml"
 
 jobs:
