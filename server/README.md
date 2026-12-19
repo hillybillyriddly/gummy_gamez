@@ -45,7 +45,7 @@ The browser page uses the Colyseus 0.16 JavaScript client (`colyseus.js`), match
 
 The browser page and this server are separate pieces. Do not put passwords, API keys, or other private credentials in the HTML file or this repository.
 
-The current test server does not yet include tournament accounts, private developer spectating, email alerts, persistence, or the full Gummy Games event system. Those should be added as separate features after this basic connection test is deployed and verified with two real people.
+The current test server does not yet include tournament accounts, developer spectating, email alerts, persistence, or the full Gummy Games event system. Any future developer observation must be disclosed in the public game rules; this test build has no hidden spectator access. Those features should be added separately after this basic connection test is deployed and verified with two real people.
 
 ## Automated check
 
