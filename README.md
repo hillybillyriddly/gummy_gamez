@@ -15,7 +15,7 @@ The multiplayer test is designed for real human players only, with a maximum of 
 
 ## Development status
 
-The initial room server, six-character room codes, player roster, live movement messages, health endpoints, and deployment configuration are in place. Automated checks verify that the server starts and reports its health correctly.
+The initial room server, six-character room codes, player roster, live movement messages, health endpoints, and deployment configuration are in place. Automated checks verify server startup and health endpoints, plus a two-client WebSocket integration test.
 
 The online multiplayer test is not considered ready until the server is deployed and two separate human clients have successfully connected.
 
