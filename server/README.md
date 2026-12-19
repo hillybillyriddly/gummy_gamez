@@ -11,6 +11,21 @@ This is the real-time server used by `gummy-games-multiplayer-test.html`.
 - Basic server-side validation and movement rate limiting.
 - `/` and `/health` HTTP health endpoints.
 
+## Deploy with Render
+
+A deployment blueprint is included at the repository root as `render.yaml`.
+
+1. Sign in to Render and choose **New → Blueprint**.
+2. Connect the `hillybillyriddly/gummy_gamez` GitHub repository.
+3. Review the service settings from `render.yaml` and create the service.
+4. Wait for the first deployment to finish.
+5. Open the service's public URL. The root page should return a small JSON status response.
+6. Copy that public HTTPS URL into the multiplayer test page's **Multiplayer Server Address** field.
+
+Check `https://YOUR-SERVICE-URL/health` for a simple health response. The server must remain running and support WebSockets. Hosting the HTML file alone does not provide multiplayer.
+
+Render may ask you to choose a service plan. Review any costs before creating a paid service; do not select a paid plan unless you intend to use it.
+
 ## Run locally
 
 Requires Node.js 20 or newer.
@@ -20,10 +35,10 @@ Requires Node.js 20 or newer.
 3. Run `npm start`.
 4. The server listens on port `2567` by default.
 
-For a browser test on the same computer, enter `http://localhost:2567` as the server address. For other people to connect over the internet, deploy this server to a host that supports persistent Node.js processes and WebSockets, then enter its public HTTPS address in the test page.
+For a browser test on the same computer, enter `http://localhost:2567` as the server address.
 
 ## Important
 
-The browser page and this server are separate pieces. Hosting the HTML file alone does not provide multiplayer. Do not put passwords, API keys, or other private credentials in the HTML file or this repository.
+The browser page and this server are separate pieces. Do not put passwords, API keys, or other private credentials in the HTML file or this repository.
 
 The current test server does not yet include tournament accounts, private developer spectating, email alerts, persistence, or the full Gummy Games event system. Those should be added as separate features after this basic connection test is deployed and verified with two real people.
