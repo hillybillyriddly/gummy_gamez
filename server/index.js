@@ -2,7 +2,8 @@ const http = require("node:http");
 const express = require("express");
 const { Server, Room } = require("colyseus");
 const { WebSocketTransport } = require("@colyseus/ws-transport");
-const { Schema, MapSchema, defineTypes } = require("@colyseus/schema");\nconst { normalizeRoomCode, sanitizePlayerName, normalizePosition } = require("./lib/validation");
+const { Schema, MapSchema, defineTypes } = require("@colyseus/schema");
+const { normalizeRoomCode, sanitizePlayerName, normalizePosition } = require("./lib/validation");
 
 const PORT = Number(process.env.PORT) || 2567;
 const MAX_PLAYERS = 50;
@@ -41,10 +42,7 @@ defineTypes(GummyState, {
 
 class GummyRoom extends Room {
   onCreate(options) {
-    const code = String(options.roomCode || "").trim().toUpperCase();
-    if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
-      throw new Error("Invalid room code.");
-    }
+    const code = normalizeRoomCode(options.roomCode);
 
     this.maxClients = MAX_PLAYERS;
     this.setState(new GummyState(code));
@@ -61,12 +59,11 @@ class GummyRoom extends Room {
       if (now - previous < 40) return;
       this.lastMoveAt.set(client.sessionId, now);
 
-      const x = Number(data.x);
-      const y = Number(data.y);
-      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      const position = normalizePosition(data);
+      if (!position) return;
 
-      player.x = Math.max(3, Math.min(97, x));
-      player.y = Math.max(3, Math.min(97, y));
+      player.x = position.x;
+      player.y = position.y;
     });
   }
 
