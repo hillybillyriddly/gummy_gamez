@@ -18,7 +18,7 @@
 <section class="panel arena" id="arena"><div class="arena-top"><span class="roomtag">ROOM <strong id="shownCode">------</strong></span><span class="count" id="playerCount">0 / 50 players connected</span><button class="btn secondary" id="leaveBtn" style="flex:0 0 auto;padding:9px 13px">Leave room</button></div><div class="stage" id="stage" aria-label="Multiplayer test arena"></div><div class="roster" id="roster"></div><p class="status" id="gameStatus">Move around. Other connected players should see you move live.</p></section>
 <p class="foot">Gummy Games 2027 · Multiplayer test build · Not the finished tournament.</p></main>
 <script type="module">
-import { Client, Callbacks } from 'https://esm.sh/@colyseus/sdk@0.16.22';
+import { Client, Callbacks } from 'https://esm.sh/colyseus.js@0.16.22';
 const $=id=>document.getElementById(id);let client=null,room=null,mySessionId='',x=50,y=50,lastSend=0,dragging=false;const keys=new Set(),elements=new Map();
 function setStatus(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error)}
 function getClient(){let raw=$('serverUrl').value.trim();if(!raw)throw Error('Add the multiplayer server address first.');if(!/^https?:\/\//i.test(raw))throw Error('The server address needs to start with https:// or http://');return new Client(raw)}
