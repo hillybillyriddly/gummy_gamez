@@ -12,7 +12,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@colyseus/schema": "2.0.36",
+    "@colyseus/schema": "^3.0.0",
     "@colyseus/ws-transport": "0.16.5",
     "colyseus": "0.16.5",
     "express": "^4.21.2"
