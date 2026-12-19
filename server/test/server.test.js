@@ -6,7 +6,7 @@ const path = require("node:path");
 test("server starts and exposes healthy status endpoints", async () => {
   const port = 27657;
   const server = spawn(process.execPath, ["index.js"], {
-    cwd: __dirname,
+    cwd: path.join(__dirname, ".."),
     env: { ...process.env, PORT: String(port) },
     stdio: ["ignore", "pipe", "pipe"]
   });
