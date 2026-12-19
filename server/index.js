@@ -2,7 +2,7 @@ const http = require("node:http");
 const express = require("express");
 const { Server, Room } = require("colyseus");
 const { WebSocketTransport } = require("@colyseus/ws-transport");
-const { Schema, MapSchema, defineTypes } = require("@colyseus/schema");
+const { Schema, MapSchema, defineTypes } = require("@colyseus/schema");\nconst { normalizeRoomCode, sanitizePlayerName, normalizePosition } = require("./lib/validation");
 
 const PORT = Number(process.env.PORT) || 2567;
 const MAX_PLAYERS = 50;
@@ -54,7 +54,7 @@ class GummyRoom extends Room {
 
     this.onMessage("move", (client, data) => {
       const player = this.state.players.get(client.sessionId);
-      if (!player || !data || typeof data !== "object") return;
+      if (!player) return;
 
       const now = Date.now();
       const previous = this.lastMoveAt.get(client.sessionId) || 0;
