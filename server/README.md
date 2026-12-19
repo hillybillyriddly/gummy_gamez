@@ -20,7 +20,7 @@ A deployment blueprint is included at the repository root as `render.yaml`.
 3. Review the service settings from `render.yaml` and create the service.
 4. Wait for the first deployment to finish.
 5. Open the service's public URL. The root page should return a small JSON status response.
-6. Copy that public HTTPS URL into the multiplayer test page's **Multiplayer Server Address** field.
+6. Copy that public HTTPS URL into the multiplayer test page's **Multiplayer Server Address** field. Do not add `/health` to the address.
 
 Check `https://YOUR-SERVICE-URL/health` for a simple health response. The server must remain running and support WebSockets. Hosting the HTML file alone does not provide multiplayer.
 
@@ -39,8 +39,6 @@ For a browser test on the same computer, enter `http://localhost:2567` as the se
 
 ## Important
 
-The browser page uses the Colyseus 0.16 JavaScript client (`colyseus.js`), matching this server's 0.16 API. Keep the browser SDK and server on compatible major/minor versions when updating either side.
-
 The browser page uses the Colyseus 0.16 JavaScript client (`colyseus.js`), matching this server's 0.16 API. Keep the browser SDK and server on compatible versions when updating either side.
 
 The browser page and this server are separate pieces. Do not put passwords, API keys, or other private credentials in the HTML file or this repository.
@@ -49,4 +47,4 @@ The current test server does not yet include tournament accounts, developer spec
 
 ## Automated check
 
-Run `npm test` from this folder to start the server on a temporary test port and verify its health endpoints and advertised configuration. GitHub Actions runs this check when server files change. This is a startup/HTTP smoke test; it does not replace a real two-browser WebSocket multiplayer test.
+Run `npm test` from this folder to run the automated checks. They start the server, verify its health endpoints, then connect two independent Colyseus clients and test shared room membership, live movement synchronization, and disconnect cleanup. GitHub Actions runs these tests when server files change. This automated test does not replace checking the browser page after deployment.
