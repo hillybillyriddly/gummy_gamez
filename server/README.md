@@ -39,6 +39,8 @@ For a browser test on the same computer, enter `http://localhost:2567` as the se
 
 ## Important
 
+The browser page uses the Colyseus 0.16 JavaScript client (`colyseus.js`), matching this server's 0.16 API. Keep the browser SDK and server on compatible major/minor versions when updating either side.
+
 The browser page and this server are separate pieces. Do not put passwords, API keys, or other private credentials in the HTML file or this repository.
 
 The current test server does not yet include tournament accounts, private developer spectating, email alerts, persistence, or the full Gummy Games event system. Those should be added as separate features after this basic connection test is deployed and verified with two real people.
